@@ -1,0 +1,25 @@
+name: JobRadar Scan
+
+on:
+  workflow_dispatch:        # Manual trigger only — use dashboard Scan Now button instead
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Trigger JobRadar scan
+        run: |
+          RESPONSE=$(curl -s -o /dev/null -w "%{http_code}" \
+            -X POST "${{ secrets.JOBRADAR_SCAN_URL }}" \
+            -H "Authorization: Bearer ${{ secrets.SCAN_SECRET }}" \
+            -H "Content-Type: application/json")
+
+          echo "Response status: $RESPONSE"
+
+          if [ "$RESPONSE" != "200" ]; then
+            echo "Scan failed with status $RESPONSE"
+            exit 1
+          fi
+
+          echo "Scan triggered successfully"
