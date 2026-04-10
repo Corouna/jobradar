@@ -178,11 +178,12 @@ function StatCard({
   value: number;
   accent?: "blue" | "purple" | "amber";
 }>) {
-  const valueColor = {
+  const colorMap: Record<string, string> = {
     blue: "text-blue-700",
     purple: "text-purple-700",
     amber: "text-amber-700",
-  }[accent ?? ""] ?? "text-zinc-900";
+  };
+  const valueColor = (accent ? colorMap[accent] : null) ?? "text-zinc-900";
 
   return (
     <div className="bg-white border border-zinc-200 rounded-xl p-4">
